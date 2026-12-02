@@ -1,5 +1,5 @@
 {
-  "active_route": "out_20",
+  "active_route": "slant_15",
   "tracker_running": false,
   "arduino_connected": false,
   "camera_open": false,
@@ -7,5 +7,5 @@
   "speed_ft_s": null,
   "time_until_throw_s": null,
   "state": "waiting",
-  "last_update": 1796247851.0198693
+  "last_update": 1796248103.6717515
 }

@@ -10,10 +10,6 @@ const statThrowTime = document.getElementById("stat-throwtime");
 const statState = document.getElementById("stat-state");
 const statStateCard = document.getElementById("stat-state");
 
-const statusTracker = document.getElementById("status-tracker");
-const statusArduino = document.getElementById("status-arduino");
-const statusCamera = document.getElementById("status-camera");
-
 let routes = {};
 let currentRouteKey = null;
 let toastTimeout = null;
@@ -25,14 +21,7 @@ function showToast(message, type = "default") {
   if (type === "error") toast.classList.add("toast--error");
   requestAnimationFrame(() => toast.classList.add("is-visible"));
   clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => toast.classList.remove("is-visible"), 1800);
-}
-
-function setStatusPill(pill, state) {
-  pill.classList.remove("status-pill--ok", "status-pill--warn", "status-pill--err");
-  if (state === "ok") pill.classList.add("status-pill--ok");
-  if (state === "warn") pill.classList.add("status-pill--warn");
-  if (state === "err") pill.classList.add("status-pill--err");
+  toastTimeout = setTimeout(() => toast.classList.remove("is-visible"), 1600);
 }
 
 function formatDistance(ft) {
@@ -82,7 +71,6 @@ function renderRoutes() {
     card.innerHTML = `
       <div class="route-card__header">
         <div class="route-card__name">${r.name || key}</div>
-        <div class="route-card__badge">Active</div>
       </div>
       <div class="route-card__details">
         <div class="route-detail">
@@ -92,7 +80,7 @@ function renderRoutes() {
           )}, ${(r.catch_point_ft || [0,0])[1].toFixed(1)}) ft</div>
         </div>
         <div class="route-detail">
-          <div class="route-detail__label">Approx. distance</div>
+          <div class="route-detail__label">Distance</div>
           <div class="route-detail__value">${dist.toFixed(1)} ft</div>
         </div>
         <div class="route-detail">
@@ -169,17 +157,10 @@ async function loadStatus() {
     if (!res.ok) return;
     const s = await res.json();
 
-    // Status pills
-    setStatusPill(statusTracker, s.tracker_running ? "ok" : "warn");
-    setStatusPill(statusArduino, s.arduino_connected ? "ok" : "warn");
-    setStatusPill(statusCamera, s.camera_open ? "ok" : "warn");
-
-    // Stats
     statDistance.textContent = formatDistance(s.distance_ft);
     statSpeed.textContent = formatSpeed(s.speed_ft_s);
     statThrowTime.textContent = formatThrowTime(s.time_until_throw_s);
 
-    // State
     statStateCard.classList.remove("stat-card--fired", "stat-card--armed");
     if (s.state === "fired") {
       statState.textContent = "Fired – ready to reset";
